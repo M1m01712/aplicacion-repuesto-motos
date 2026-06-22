@@ -1,0 +1,40 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Información Personal</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <!-- Utilizamos una tarjeta (ion-card) para mostrar la información del estudiante de manera organizada y elegante -->
+  <ion-card class="ion-text-center">
+    
+    <!-- Contenedor para el avatar. Usamos un margen superior para separarlo de los bordes. -->
+    <div class="ion-margin-top">
+      <!-- Mostramos la imagen de perfil usando la propiedad avatarUrl del objeto estudiante en TypeScript -->
+      <ion-avatar style="width: 100px; height: 100px; margin: 0 auto;">
+        <img [src]="estudiante.avatarUrl" [alt]="estudiante.nombreCompleto" />
+      </ion-avatar>
+    </div>
+
+    <ion-card-header>
+      <!-- Interpolamos las variables nombreCompleto y cedula usando las llaves dobles {{ }} -->
+      <ion-card-title>{{ estudiante.nombreCompleto }}</ion-card-title>
+      <ion-card-subtitle>Cédula: {{ estudiante.cedula }}</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <!-- Mostramos la carrera y una breve descripción del proyecto -->
+      <p><strong>Programa:</strong> {{ estudiante.carrera }}</p>
+      
+      <ion-item lines="none" class="ion-margin-top">
+        <ion-icon name="information-circle-outline" slot="start" color="secondary"></ion-icon>
+        <ion-label class="ion-text-wrap">
+          {{ estudiante.descripcion }}
+        </ion-label>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

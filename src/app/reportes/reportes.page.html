@@ -1,0 +1,133 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Reportes y Estadísticas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <!-- Cabecera de Reportes -->
+  <div class="header-container ion-text-center animate-fade-in">
+    <h2 style="font-weight: 700; color: #89b4fa;">Panel de Control de Negocio</h2>
+    <p style="color: #a6adc8;">Analiza las ventas, disponibilidad en stock e ingresos generados en tiempo real.</p>
+  </div>
+
+  <!-- Selector de Métrica para Gráficos -->
+  <div class="animate-fade-in" style="margin-bottom: 15px;">
+    <h4 style="font-size: 1rem; font-weight: 600; color: #cdd6f4; margin-left: 5px; margin-bottom: 8px;">
+      Seleccionar Métrica del Gráfico:
+    </h4>
+    <ion-segment [value]="metricaGrafico" (ionChange)="cambiarMetrica($any($event))">
+      <ion-segment-button value="unidades">
+        <ion-label>Unidades Vendidas</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="ingresos">
+        <ion-label>Ingresos ($)</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="stock">
+        <ion-label>Stock Físico</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </div>
+
+  <!-- Tarjeta del Gráfico Interactivo -->
+  <ion-card class="glass-card animate-fade-in" style="margin-bottom: 25px;">
+    <ion-card-header>
+      <ion-card-title style="font-size: 1.1rem; color: #89b4fa; display: flex; align-items: center; gap: 8px;">
+        <ion-icon name="trending-up-outline"></ion-icon>
+        Visualización Gráfica
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div style="height: 280px; width: 100%; position: relative;">
+        <canvas #reporteCanvas></canvas>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Panel de Exportación y Tabla Interactiva -->
+  <div class="table-controls animate-fade-in" style="margin-bottom: 10px;">
+    <h3 style="font-weight: 600; font-size: 1.2rem; color: #cdd6f4; margin-left: 5px; margin-bottom: 15px;">
+      Detalle del Inventario y Ventas
+    </h3>
+    
+    <ion-grid style="padding: 0;">
+      <ion-row style="align-items: center;">
+        <ion-col size="12" size-md="8" style="padding-left: 0;">
+          <ion-searchbar 
+            [(ngModel)]="filtroTabla" 
+            placeholder="Filtrar por nombre o categoría..." 
+            show-clear-button="always" 
+            animated>
+          </ion-searchbar>
+        </ion-col>
+        <ion-col size="12" size-md="4" style="padding-right: 0;">
+          <ion-button expand="block" color="success" (click)="exportarAExcel()" style="font-weight: 600; margin: 0;">
+            <ion-icon slot="start" name="download-outline"></ion-icon>
+            Exportar a Excel
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <!-- Tabla Interactiva -->
+  <div class="table-responsive animate-fade-in" style="overflow-x: auto; border-radius: 12px; border: 1px solid #313244; background: #1e1e2e; margin-bottom: 30px;">
+    <table class="report-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;">
+      <thead>
+        <tr style="background: #313244; color: #cdd6f4; border-bottom: 2px solid #45475a;">
+          <th style="padding: 12px 15px; cursor: pointer; user-select: none;" (click)="ordenarPor('id')">
+            ID
+            <ion-icon name="swap-vertical-outline" style="font-size: 0.8rem; margin-left: 4px; vertical-align: middle;"></ion-icon>
+          </th>
+          <th style="padding: 12px 15px; cursor: pointer; user-select: none;" (click)="ordenarPor('nombre')">
+            Repuesto
+            <ion-icon name="swap-vertical-outline" style="font-size: 0.8rem; margin-left: 4px; vertical-align: middle;"></ion-icon>
+          </th>
+          <th style="padding: 12px 15px; cursor: pointer; user-select: none;" (click)="ordenarPor('categoria')">
+            Categoría
+            <ion-icon name="swap-vertical-outline" style="font-size: 0.8rem; margin-left: 4px; vertical-align: middle;"></ion-icon>
+          </th>
+          <th style="padding: 12px 15px; cursor: pointer; user-select: none; text-align: right;" (click)="ordenarPor('precio')">
+            Precio
+            <ion-icon name="swap-vertical-outline" style="font-size: 0.8rem; margin-left: 4px; vertical-align: middle;"></ion-icon>
+          </th>
+          <th style="padding: 12px 15px; cursor: pointer; user-select: none; text-align: right;" (click)="ordenarPor('vendido')">
+            Vendido
+            <ion-icon name="swap-vertical-outline" style="font-size: 0.8rem; margin-left: 4px; vertical-align: middle;"></ion-icon>
+          </th>
+          <th style="padding: 12px 15px; cursor: pointer; user-select: none; text-align: right;" (click)="ordenarPor('ingresos')">
+            Ingresos
+            <ion-icon name="swap-vertical-outline" style="font-size: 0.8rem; margin-left: 4px; vertical-align: middle;"></ion-icon>
+          </th>
+          <th style="padding: 12px 15px; cursor: pointer; user-select: none; text-align: center;" (click)="ordenarPor('stock')">
+            Stock
+            <ion-icon name="swap-vertical-outline" style="font-size: 0.8rem; margin-left: 4px; vertical-align: middle;"></ion-icon>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of datosFiltrados" style="border-bottom: 1px solid #313244; transition: background 0.2s;" class="table-row-hover">
+          <td style="padding: 12px 15px; color: #a6adc8; font-weight: 600;">{{ item.id }}</td>
+          <td style="padding: 12px 15px; font-weight: 500; color: #cdd6f4;">{{ item.nombre }}</td>
+          <td style="padding: 12px 15px; color: #f5c2e7;">{{ item.categoria | uppercase }}</td>
+          <td style="padding: 12px 15px; text-align: right; color: #a6e3a1; font-weight: 600;">{{ item.precio | currency:'USD' }}</td>
+          <td style="padding: 12px 15px; text-align: right; color: #cdd6f4;">{{ item.vendido }} uds</td>
+          <td style="padding: 12px 15px; text-align: right; color: #a6e3a1; font-weight: 600;">{{ item.ingresos | currency:'USD' }}</td>
+          <td style="padding: 12px 15px; text-align: center;">
+            <ion-badge [color]="item.stock > 10 ? 'success' : (item.stock > 0 ? 'warning' : 'danger')" style="font-size: 0.8rem; padding: 4px 8px; border-radius: 5px;">
+              {{ item.stock }}
+            </ion-badge>
+          </td>
+        </tr>
+        <tr *ngIf="datosFiltrados.length === 0">
+          <td colspan="7" style="padding: 25px; text-align: center; color: #585b70;">
+            No se encontraron coincidencias para la búsqueda.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</ion-content>

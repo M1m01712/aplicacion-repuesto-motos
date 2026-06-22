@@ -1,0 +1,74 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Contáctanos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  
+  <div class="ion-text-center ion-margin-bottom">
+    <h2>¿Necesitas un repuesto que no está en el catálogo?</h2>
+    <p>Escríbenos y con gusto te atenderemos. Realizamos envíos a toda Venezuela.</p>
+  </div>
+
+  <!-- Formulario de contacto. 
+       El evento (ngSubmit) de Angular se dispara cuando presionamos un botón de tipo 'submit' dentro del formulario. -->
+  <form (ngSubmit)="enviarFormulario()">
+    
+    <!-- Componente Lista de Ionic para agrupar los campos (inputs) del formulario -->
+    <ion-list>
+      
+      <!-- Campo para el Nombre -->
+      <ion-item>
+        <ion-input 
+          label="Nombre Completo" 
+          labelPlacement="floating" 
+          placeholder="Ej. Arturo Natera"
+          type="text" 
+          [(ngModel)]="contacto.nombre" 
+          name="nombre" 
+          required>
+        </ion-input>
+      </ion-item>
+
+      <!-- Campo para el Correo Electrónico -->
+      <ion-item>
+        <ion-input 
+          label="Correo Electrónico" 
+          labelPlacement="floating" 
+          placeholder="ejemplo@correo.com"
+          type="email" 
+          [(ngModel)]="contacto.correo" 
+          name="correo" 
+          required>
+        </ion-input>
+      </ion-item>
+
+      <!-- Campo para el Mensaje (Área de texto de varias líneas) -->
+      <ion-item>
+        <ion-textarea 
+          label="Mensaje / Solicitud" 
+          labelPlacement="floating" 
+          placeholder="Escribe aquí los repuestos que buscas..."
+          [(ngModel)]="contacto.mensaje" 
+          name="mensaje" 
+          rows="5"
+          required>
+        </ion-textarea>
+      </ion-item>
+
+    </ion-list>
+
+    <!-- Botón para enviar el formulario. 
+         type="submit" es importante para que el formulario sepa que este botón desencadena el (ngSubmit). -->
+    <ion-button expand="block" type="submit" class="ion-margin-top" color="primary">
+      <ion-icon slot="start" name="send"></ion-icon>
+      Enviar Mensaje
+    </ion-button>
+
+  </form>
+
+</ion-content>

@@ -1,0 +1,176 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Catálogo de Repuestos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <!-- Cabecera descriptiva de la página de inicio -->
+  <div class="header-container ion-text-center animate-fade-in">
+    <h2 style="font-weight: 700; color: #89b4fa;">Repuestos Venezuela</h2>
+    <p style="color: #a6adc8;">La mejor calidad y precios en repuestos para tu moto.</p>
+  </div>
+
+  <!-- Controles interactivos de búsqueda y filtrado por categoría -->
+  <div class="filter-container animate-fade-in" style="margin-top: 15px; margin-bottom: 10px;">
+    <!-- Barra de búsqueda en tiempo real -->
+    <ion-searchbar 
+      [(ngModel)]="filtroBusqueda" 
+      placeholder="Buscar repuesto por nombre..." 
+      show-clear-button="always" 
+      animated>
+    </ion-searchbar>
+
+    <!-- Pestañas de categoría de repuestos -->
+    <ion-segment [value]="categoriaSeleccionada" (ionChange)="cambiarCategoria($any($event).detail.value)">
+      <ion-segment-button value="todos">
+        <ion-label>Todos</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="motor">
+        <ion-label>Motor</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="frenos">
+        <ion-label>Frenos</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="llantas">
+        <ion-label>Llantas</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="aceites">
+        <ion-label>Aceites</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </div>
+
+  <!-- Título dinámico de catálogo -->
+  <div class="catalog-header animate-fade-in" style="display: flex; justify-content: space-between; align-items: center; padding: 0 10px 10px 10px;">
+    <h3 style="margin: 0; font-weight: 600; font-size: 1.2rem;">
+      Productos Disponibles ({{ repuestosFiltrados.length }})
+    </h3>
+    <span style="font-size: 0.9rem; color: #89b4fa;" *ngIf="categoriaSeleccionada !== 'todos'">
+      Filtrado por: {{ categoriaSeleccionada | uppercase }}
+    </span>
+  </div>
+
+  <!-- Catálogo de Productos -->
+  <ion-grid>
+    <ion-row>
+      <!-- Se itera sobre repuestosFiltrados con la directiva @for -->
+      @for (repuesto of repuestosFiltrados; track repuesto.id) {
+        <ion-col size="12" size-md="6" size-lg="4" class="animate-fade-in">
+          <!-- Al hacer clic en la tarjeta, abre el modal de detalles -->
+          <ion-card (click)="verDetalles(repuesto)" style="cursor: pointer;">
+            <!-- Contenedor de la imagen con botón de favorito absoluto -->
+            <div style="position: relative; overflow: hidden; height: 200px;">
+              <img [src]="repuesto.imagen" [alt]="repuesto.nombre" style="height: 100%; width: 100%; object-fit: cover;"/>
+              
+              <!-- Botón interactivo de favoritos -->
+              <ion-button 
+                fill="clear" 
+                class="favorite-btn" 
+                [class.active]="repuesto.favorito" 
+                (click)="toggleFavorito(repuesto, $event)" 
+                style="position: absolute; top: 10px; right: 10px; --background: rgba(30, 30, 46, 0.85); border-radius: 50%; width: 42px; height: 42px; --padding-start: 0; --padding-end: 0; backdrop-filter: blur(4px); box-shadow: 0 4px 8px rgba(0,0,0,0.25);">
+                <ion-icon slot="icon-only" [name]="repuesto.favorito ? 'heart' : 'heart-outline'"></ion-icon>
+              </ion-button>
+
+              <!-- Stock Badge flotante -->
+              <ion-badge 
+                [color]="repuesto.stock > 10 ? 'success' : (repuesto.stock > 0 ? 'warning' : 'danger')" 
+                style="position: absolute; bottom: 10px; left: 10px; font-weight: 600; font-size: 0.8rem; padding: 5px 8px; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">
+                Stock: {{ repuesto.stock }}
+              </ion-badge>
+            </div>
+            
+            <ion-card-header>
+              <ion-card-title style="font-size: 1.15rem; font-weight: 600; line-height: 1.2;">{{ repuesto.nombre }}</ion-card-title>
+              <ion-card-subtitle color="success" style="font-size: 1.1rem; font-weight: 700; margin-top: 5px;">
+                {{ repuesto.precio | currency:'USD' }}
+              </ion-card-subtitle>
+            </ion-card-header>
+
+            <ion-card-content>
+              <p style="color: #a6adc8; height: 40px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">
+                {{ repuesto.descripcion }}
+              </p>
+              
+              <!-- Botones de Acción -->
+              <div style="display: flex; gap: 10px; margin-top: 15px;">
+                <ion-button fill="outline" color="primary" style="flex: 1;" (click)="verDetalles(repuesto)">
+                  Detalles
+                </ion-button>
+                <ion-button expand="block" color="success" style="flex: 1.5;" (click)="comprarRepuesto(repuesto, $event)" [disabled]="repuesto.stock <= 0">
+                  <ion-icon slot="start" name="cart"></ion-icon>
+                  Comprar
+                </ion-button>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      } @empty {
+        <!-- Vista vacía cuando no hay coincidencias de filtros -->
+        <ion-col size="12" class="ion-text-center animate-fade-in" style="padding: 40px 20px;">
+          <ion-icon name="search-outline" style="font-size: 4rem; color: #585b70;"></ion-icon>
+          <h4 style="margin-top: 15px; color: #a6adc8;">No se encontraron repuestos</h4>
+          <p style="color: #585b70;">Prueba a buscar con otros términos o cambia la categoría.</p>
+        </ion-col>
+      }
+    </ion-row>
+  </ion-grid>
+
+  <!-- Modal Interactivo de Detalles del Repuesto -->
+  <ion-modal [isOpen]="isModalOpen" (didDismiss)="cerrarModal()">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar color="primary">
+          <ion-title style="font-weight: 600;">Detalle del Repuesto</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="cerrarModal()">Cerrar</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="ion-padding glass-card" *ngIf="selectedRepuesto">
+        <!-- Tarjeta interna del modal con diseño limpio -->
+        <div class="ion-text-center" style="margin-bottom: 20px;">
+          <img 
+            [src]="selectedRepuesto.imagen" 
+            [alt]="selectedRepuesto.nombre" 
+            style="max-height: 250px; border-radius: 12px; width: 100%; object-fit: cover; box-shadow: 0 6px 20px rgba(0,0,0,0.4); margin-bottom: 15px;" />
+          
+          <h2 style="font-weight: 700; color: #89b4fa; margin: 5px 0;">{{ selectedRepuesto.nombre }}</h2>
+          <h3 style="color: #a6e3a1; font-weight: 700; margin: 5px 0;">{{ selectedRepuesto.precio | currency:'USD' }}</h3>
+          <p style="color: #bac2de; margin: 15px 0; font-size: 1rem; line-height: 1.5;">{{ selectedRepuesto.descripcion }}</p>
+        </div>
+        
+        <!-- Ficha técnica -->
+        <ion-card class="glass-card" style="margin: 0 0 25px 0; box-shadow: none;">
+          <ion-card-header style="padding-bottom: 5px;">
+            <ion-card-title style="font-size: 1.05rem; font-weight: 600; color: #89b4fa;">Especificaciones Técnicas</ion-card-title>
+          </ion-card-header>
+          <ion-card-content style="color: #cdd6f4;">
+            <p style="line-height: 1.6; margin-bottom: 10px;">{{ selectedRepuesto.especificaciones }}</p>
+            <div style="border-top: 1px solid #313244; padding-top: 10px; margin-top: 10px; font-size: 0.95rem;">
+              <p style="margin: 5px 0;"><strong>Categoría:</strong> <span style="color: #f5c2e7;">{{ selectedRepuesto.categoria | uppercase }}</span></p>
+              <p style="margin: 5px 0;">
+                <strong>Estado de Stock:</strong> 
+                <ion-badge [color]="selectedRepuesto.stock > 10 ? 'success' : (selectedRepuesto.stock > 0 ? 'warning' : 'danger')" style="margin-left: 5px;">
+                  {{ selectedRepuesto.stock > 0 ? selectedRepuesto.stock + ' unidades disponibles' : 'Agotado' }}
+                </ion-badge>
+              </p>
+            </div>
+          </ion-card-content>
+        </ion-card>
+
+        <!-- Botón de compra dentro del modal -->
+        <ion-button expand="block" color="success" (click)="comprarRepuesto(selectedRepuesto, $event); cerrarModal()" [disabled]="selectedRepuesto.stock <= 0" style="height: 48px; font-size: 1.05rem; font-weight: 600; box-shadow: 0 4px 10px rgba(166, 227, 161, 0.25);">
+          <ion-icon slot="start" name="cart"></ion-icon>
+          Añadir al Carrito
+        </ion-button>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>
+

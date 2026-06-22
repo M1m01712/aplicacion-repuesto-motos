@@ -1,0 +1,17 @@
+/* Estilos específicos para la página de Contacto */
+
+.ion-text-center {
+  h2 {
+    color: var(--ion-color-primary, #89b4fa);
+    font-weight: bold;
+  }
+  
+  p {
+    color: var(--ion-text-color, #cdd6f4);
+  }
+}
+
+// Asegurar que el texto dentro de los inputs sea visible
+ion-input, ion-textarea {
+  color: var(--ion-text-color, #ffffff) !important;
+}

@@ -1,0 +1,16 @@
+/* Estilos específicos para la página de Información Personal */
+
+// Forzar el color blanco/claro en los textos de la tarjeta de perfil
+ion-card-title, 
+ion-card-subtitle {
+  color: var(--ion-text-color, #ffffff) !important;
+}
+
+ion-card-content p,
+ion-card-content ion-label {
+  color: var(--ion-text-color, #cdd6f4) !important;
+}
+
+strong {
+  color: var(--ion-color-primary, #89b4fa);
+}

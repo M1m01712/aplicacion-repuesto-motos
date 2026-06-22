@@ -1,2 +1,89 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+/** Ionic CSS Variables **/
+:root {
+  /** primary: Azul pastel suave **/
+  --ion-color-primary: #89b4fa;
+  --ion-color-primary-rgb: 137,180,250;
+  --ion-color-primary-contrast: #000000;
+  --ion-color-primary-contrast-rgb: 0,0,0;
+  --ion-color-primary-shade: #799edc;
+  --ion-color-primary-tint: #95bcfb;
+
+  /** secondary: Rosa/Púrpura suave **/
+  --ion-color-secondary: #f5c2e7;
+  --ion-color-secondary-rgb: 245,194,231;
+  --ion-color-secondary-contrast: #000000;
+  --ion-color-secondary-contrast-rgb: 0,0,0;
+  --ion-color-secondary-shade: #d8abcc;
+  --ion-color-secondary-tint: #f6c8e9;
+
+  /** tertiary: Verde agua suave **/
+  --ion-color-tertiary: #94e2d5;
+  --ion-color-tertiary-rgb: 148,226,213;
+  --ion-color-tertiary-contrast: #000000;
+  --ion-color-tertiary-contrast-rgb: 0,0,0;
+  --ion-color-tertiary-shade: #82c7bb;
+  --ion-color-tertiary-tint: #9fe5d9;
+
+  /** success: Verde pastel **/
+  --ion-color-success: #a6e3a1;
+  --ion-color-success-rgb: 166,227,161;
+  --ion-color-success-contrast: #000000;
+  --ion-color-success-contrast-rgb: 0,0,0;
+  --ion-color-success-shade: #92c88e;
+  --ion-color-success-tint: #afe6aa;
+
+  /** warning: Naranja suave **/
+  --ion-color-warning: #fab387;
+  --ion-color-warning-rgb: 250,179,135;
+  --ion-color-warning-contrast: #000000;
+  --ion-color-warning-contrast-rgb: 0,0,0;
+  --ion-color-warning-shade: #dc9e77;
+  --ion-color-warning-tint: #fbbb93;
+
+  /** danger: Rojo suave **/
+  --ion-color-danger: #f38ba8;
+  --ion-color-danger-rgb: 243,139,168;
+  --ion-color-danger-contrast: #000000;
+  --ion-color-danger-contrast-rgb: 0,0,0;
+  --ion-color-danger-shade: #d67a94;
+  --ion-color-danger-tint: #f497b1;
+
+  /** light: Gris oscuro suave para fondos secundarios **/
+  --ion-color-light: #313244;
+  --ion-color-light-rgb: 49,50,68;
+  --ion-color-light-contrast: #ffffff;
+  --ion-color-light-contrast-rgb: 255,255,255;
+  --ion-color-light-shade: #2b2c3c;
+  --ion-color-light-tint: #464757;
+
+  /** medium: Gris neutro **/
+  --ion-color-medium: #585b70;
+  --ion-color-medium-rgb: 88,91,112;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255,255,255;
+  --ion-color-medium-shade: #4d5063;
+  --ion-color-medium-tint: #696b7e;
+
+  /** dark: Fondo principal y elementos oscuros **/
+  --ion-color-dark: #1e1e2e;
+  --ion-color-dark-rgb: 30,30,46;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255,255,255;
+  --ion-color-dark-shade: #1a1a28;
+  --ion-color-dark-tint: #353543;
+
+  /* Fondo de la aplicación global */
+  --ion-background-color: #181825;
+  --ion-background-color-rgb: 24,24,37;
+
+  /* Texto principal global */
+  --ion-text-color: #cdd6f4;
+  --ion-text-color-rgb: 205,214,244;
+
+  /* Fondos de elementos secundarios como Tarjetas (Cards), Ítems */
+  --ion-item-background: #1e1e2e;
+  --ion-card-background: #1e1e2e;
+  
+  /* Bordes suaves */
+  --ion-border-color: #313244;
+}

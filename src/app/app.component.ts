@@ -6,14 +6,13 @@ import { Component } from '@angular/core';
   standalone: false,
 })
 export class AppComponent {
+  // appPages es un arreglo que define las opciones de nuestro menú lateral.
+  // Cada objeto contiene un título, la URL a la que navegará y el icono a mostrar.
   public appPages = [
-    { title: 'Inbox', url: '/folder/inbox', icon: 'mail' },
-    { title: 'Outbox', url: '/folder/outbox', icon: 'paper-plane' },
-    { title: 'Favorites', url: '/folder/favorites', icon: 'heart' },
-    { title: 'Archived', url: '/folder/archived', icon: 'archive' },
-    { title: 'Trash', url: '/folder/trash', icon: 'trash' },
-    { title: 'Spam', url: '/folder/spam', icon: 'warning' },
+    { title: 'Inicio', url: '/inicio', icon: 'home' },
+    { title: 'Reportes', url: '/reportes', icon: 'bar-chart' },
+    { title: 'Información Personal', url: '/informacion-personal', icon: 'person' },
+    { title: 'Contacto', url: '/contacto', icon: 'mail' },
   ];
-  public labels = ['Family', 'Friends', 'Notes', 'Work', 'Travel', 'Reminders'];
   constructor() {}
 }
